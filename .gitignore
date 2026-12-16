@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+.vs/
+.vscode/
+artifacts/
+TestResults/
+*.user
+*.log
+*.dpapi
+.env
+workspaces.json

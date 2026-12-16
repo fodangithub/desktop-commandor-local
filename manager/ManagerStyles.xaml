@@ -1,0 +1,154 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <DrawingImage x:Key="ManagerIcon">
+    <DrawingImage.Drawing>
+      <DrawingGroup>
+        <GeometryDrawing Brush="{DynamicResource KbAccentBrush}">
+          <GeometryDrawing.Geometry>
+            <RectangleGeometry Rect="0,0,32,32" RadiusX="7" RadiusY="7"/>
+          </GeometryDrawing.Geometry>
+        </GeometryDrawing>
+        <GeometryDrawing Geometry="M7,9 L14,16 7,23 M16,23 H25">
+          <GeometryDrawing.Pen>
+            <Pen Thickness="2.8" Brush="{DynamicResource KbAccentForegroundBrush}" StartLineCap="Round" EndLineCap="Round" LineJoin="Round"/>
+          </GeometryDrawing.Pen>
+        </GeometryDrawing>
+      </DrawingGroup>
+    </DrawingImage.Drawing>
+  </DrawingImage>
+  <FontFamily x:Key="UiFont">Segoe UI Variable Text, Segoe UI</FontFamily>
+  <FontFamily x:Key="IconFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+  <FontFamily x:Key="MonoFont">Cascadia Mono, Consolas</FontFamily>
+  <Style TargetType="TextBlock">
+    <Setter Property="VerticalAlignment" Value="Center"/>
+    <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+  </Style>
+  <Style x:Key="SettingTitle" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+    <Setter Property="FontWeight" Value="SemiBold"/>
+  </Style>
+  <Style x:Key="FbSectionHeader" TargetType="TextBlock" BasedOn="{StaticResource SettingTitle}">
+    <Setter Property="FontSize" Value="18"/>
+  </Style>
+  <Style x:Key="FbTitle" TargetType="TextBlock" BasedOn="{StaticResource SettingTitle}">
+    <Setter Property="FontSize" Value="23"/>
+  </Style>
+  <Style x:Key="FbSubtleText" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="Foreground" Value="{DynamicResource KbSubtleTextBrush}"/>
+    <Setter Property="TextWrapping" Value="Wrap"/>
+  </Style>
+  <Style x:Key="FbGlyph" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+    <Setter Property="FontFamily" Value="{StaticResource IconFont}"/>
+    <Setter Property="FontSize" Value="16"/>
+    <Setter Property="HorizontalAlignment" Value="Center"/>
+    <Setter Property="TextTrimming" Value="None"/>
+  </Style>
+  <Style x:Key="SectionCard" TargetType="Border">
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource KbBorderBrush}"/>
+    <Setter Property="Background" Value="{DynamicResource KbSurfaceBrush}"/>
+    <Setter Property="CornerRadius" Value="10"/>
+  </Style>
+  <Style x:Key="FbFlatButton" TargetType="Button">
+    <Setter Property="Foreground" Value="{DynamicResource KbTextBrush}"/>
+    <Setter Property="Background" Value="{DynamicResource KbSurfaceBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource KbBorderBrush}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Padding" Value="14,7"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="MinHeight" Value="36"/>
+    <Setter Property="FontWeight" Value="Medium"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border x:Name="box" Background="{TemplateBinding Background}" CornerRadius="6"
+                  BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}"
+                  Padding="{TemplateBinding Padding}">
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="box" Property="Background" Value="{DynamicResource KbHoverBrush}"/>
+            </Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True">
+              <Setter TargetName="box" Property="BorderBrush" Value="{DynamicResource KbAccentBrush}"/>
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True"><Setter Property="Opacity" Value=".70"/></Trigger>
+            <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".45"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style TargetType="Button" BasedOn="{StaticResource FbFlatButton}"/>
+  <Style x:Key="FbAccentButton" TargetType="Button" BasedOn="{StaticResource FbFlatButton}">
+    <Setter Property="Foreground" Value="{DynamicResource KbAccentForegroundBrush}"/>
+    <Setter Property="Background" Value="{DynamicResource KbAccentBrush}"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border x:Name="box" CornerRadius="6" BorderThickness="1" BorderBrush="{TemplateBinding BorderBrush}"
+                  Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="box" Property="Background" Value="{DynamicResource KbAccentHoverBrush}"/>
+            </Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True">
+              <Setter TargetName="box" Property="BorderBrush" Value="{DynamicResource KbTextBrush}"/>
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True"><Setter Property="Opacity" Value=".80"/></Trigger>
+            <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".45"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="FbGhostButton" TargetType="Button" BasedOn="{StaticResource FbFlatButton}">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+    <Setter Property="Padding" Value="8,4"/>
+    <Setter Property="Foreground" Value="{DynamicResource KbSubtleTextBrush}"/>
+    <Setter Property="MinWidth" Value="34"/>
+    <Setter Property="MinHeight" Value="32"/>
+  </Style>
+  <Style x:Key="ValueField" TargetType="Border" BasedOn="{StaticResource SectionCard}">
+    <Setter Property="Background" Value="{DynamicResource KbChipBrush}"/>
+    <Setter Property="CornerRadius" Value="6"/>
+    <Setter Property="MinHeight" Value="40"/>
+    <Setter Property="Padding" Value="12,2,3,2"/>
+  </Style>
+  <Style TargetType="TextBox">
+    <Setter Property="Background" Value="{DynamicResource KbChipBrush}"/>
+    <Setter Property="Foreground" Value="{DynamicResource KbTextBrush}"/>
+    <Setter Property="CaretBrush" Value="{DynamicResource KbTextBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource KbBorderBrush}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Padding" Value="10,7"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="TextBox">
+          <Border x:Name="field" BorderThickness="1" Background="{TemplateBinding Background}"
+                  CornerRadius="6" BorderBrush="{TemplateBinding BorderBrush}">
+            <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+              <Setter TargetName="field" Property="BorderBrush" Value="{DynamicResource KbAccentBrush}"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style TargetType="CheckBox">
+    <Setter Property="Foreground" Value="{DynamicResource KbTextBrush}"/>
+    <Setter Property="Margin" Value="0,8,18,8"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Cursor" Value="Hand"/>
+  </Style>
+</ResourceDictionary>

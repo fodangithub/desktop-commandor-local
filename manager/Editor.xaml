@@ -1,0 +1,80 @@
+<Window x:Class="CommanderManager.Editor"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStartupLocation="CenterOwner" Width="540" SizeToContent="Height" MinWidth="450"
+        ResizeMode="NoResize" ShowInTaskbar="False" UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display" FontFamily="{StaticResource UiFont}" FontSize="14"
+        Background="{DynamicResource KbSurfaceBrush}" Foreground="{DynamicResource KbTextBrush}">
+  <DockPanel Background="{DynamicResource KbSurfaceBrush}">
+    <Border DockPanel.Dock="Bottom" Padding="24,16" BorderBrush="{DynamicResource KbBorderBrush}"
+            Background="{DynamicResource KbChipBrush}" BorderThickness="0,1,0,0">
+      <StackPanel>
+        <TextBlock x:Name="ErrorLabel" TextWrapping="Wrap" Foreground="{DynamicResource KbDangerBrush}"
+                   Visibility="Collapsed" Margin="0,0,0,12" AutomationProperties.LiveSetting="Assertive"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+          <Button x:Name="CancelButton" IsCancel="True" Content="_Cancel" MinWidth="80"/>
+          <Button x:Name="ApplyButton" Margin="8,0,0,0" Click="Submit" Style="{StaticResource FbAccentButton}"
+                  IsDefault="True" MinWidth="90"/>
+        </StackPanel>
+      </StackPanel>
+    </Border>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+      <StackPanel Margin="24">
+        <TextBlock x:Name="Heading" Style="{StaticResource FbTitle}" TextWrapping="Wrap"/>
+        <TextBlock x:Name="Explanation" Style="{StaticResource FbSubtleText}" Margin="0,8,0,0"/>
+        <StackPanel x:Name="WorkspaceForm" Visibility="Collapsed">
+          <TextBlock Text="Project folder" Style="{StaticResource SettingTitle}" Margin="0,20,0,8"/>
+          <DockPanel>
+            <Button x:Name="BrowseButton" DockPanel.Dock="Right" Content="_Browse…" Click="Browse" Margin="8,0,0,0"/>
+            <TextBox x:Name="PathInput" TextChanged="ClearError" AutomationProperties.Name="Project folder"/>
+          </DockPanel>
+          <TextBlock Text="Workspace name" Style="{StaticResource SettingTitle}" Margin="0,16,0,8"/>
+          <TextBox x:Name="NameInput" MaxLength="64" TextChanged="ClearError" AutomationProperties.Name="Workspace name"/>
+          <TextBlock Style="{StaticResource FbSubtleText}" Text="Use letters, numbers, hyphens or underscores. Up to 64 characters." Margin="0,6,0,0"/>
+          <TextBlock Text="Allowed commands" Style="{StaticResource SettingTitle}" Margin="0,18,0,0"/>
+          <WrapPanel Margin="0,2,0,0">
+            <CheckBox x:Name="Diagnostics" Content="_Diagnostics"/>
+            <CheckBox x:Name="Build" Content="Build _project" Checked="UpdateWarning" Unchecked="UpdateWarning"/>
+            <CheckBox x:Name="Test" Content="_Run tests" Checked="UpdateWarning" Unchecked="UpdateWarning"/>
+          </WrapPanel>
+          <TextBlock Style="{StaticResource FbSubtleText}" Text="Leave all unchecked for file access only. Build and test use the .NET SDK without restoring packages."/>
+          <Border x:Name="CodeWarning" Visibility="Collapsed" CornerRadius="6" Padding="12" Margin="0,12,0,0"
+                  Background="{DynamicResource KbDangerBackgroundBrush}">
+            <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource KbDangerBrush}" FontSize="13"
+                       Text="Trust this project and its operators before enabling these commands. Edited builds and tests can run code with the server account’s permissions, including access outside this folder."/>
+          </Border>
+        </StackPanel>
+        <StackPanel x:Name="SettingsForm" Visibility="Collapsed">
+          <TextBlock Text="Listening port" Style="{StaticResource SettingTitle}" Margin="0,18,0,8"/>
+          <TextBox x:Name="PortInput" AutomationProperties.Name="Listening port" MaxLength="5" TextChanged="ClearError"/>
+          <TextBlock x:Name="PortHint" Style="{StaticResource FbSubtleText}" Margin="0,6,0,0"/>
+          <DockPanel Margin="0,12,0,6">
+            <Button x:Name="ClearHostsButton" DockPanel.Dock="Right" Style="{StaticResource FbGhostButton}"
+                    Content="Clear list" AutomationProperties.Name="Clear allowed HTTPS hosts" Click="ClearHosts"/>
+            <TextBlock Text="Allowed HTTPS hosts" Style="{StaticResource SettingTitle}"/>
+          </DockPanel>
+          <TextBox x:Name="ProxyHostInput" AutomationProperties.Name="Allowed HTTPS hosts"
+                   TextChanged="ClearError" AcceptsReturn="True" MinLines="3" MaxLines="5"
+                   VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                   VerticalContentAlignment="Top" FontFamily="{StaticResource MonoFont}" SpellCheck.IsEnabled="False"/>
+          <TextBlock Style="{StaticResource FbSubtleText}" Margin="0,6,0,0"
+                     Text="Enter one DNS hostname per line, such as pc.example.ts.net. Leave blank for loopback only. Changes apply immediately when saved."/>
+          <Border x:Name="ServiceSection" BorderThickness="0,1,0,0" Margin="0,20,0,0" BorderBrush="{DynamicResource KbBorderBrush}" Padding="0,18,0,0">
+            <StackPanel>
+              <TextBlock Text="Windows Service" Style="{StaticResource SettingTitle}"/>
+              <TextBlock x:Name="ServiceHint" Style="{StaticResource FbSubtleText}" Margin="0,6,0,12"/>
+              <Button x:Name="ServiceButton" HorizontalAlignment="Left" Click="SelectService"/>
+            </StackPanel>
+          </Border>
+          <Border x:Name="DemoSection" Margin="0,20,0,0" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource KbBorderBrush}" Padding="0,18,0,0">
+            <StackPanel>
+              <TextBlock Text="Isolated demo" Style="{StaticResource SettingTitle}"/>
+              <TextBlock Style="{StaticResource FbSubtleText}" Text="Try a sample .NET project on port 19999 with its own token and permissions." Margin="0,6,0,12"/>
+              <Button x:Name="DemoButton" Content="Open demo manager" Click="SelectDemo" HorizontalAlignment="Left"/>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </StackPanel>
+    </ScrollViewer>
+  </DockPanel>
+</Window>

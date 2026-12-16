@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/DesktopCommanderLocal.csproj" />
+  <Project Path="manager/DesktopCommander.Manager.csproj" />
+</Solution>
