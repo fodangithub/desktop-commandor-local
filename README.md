@@ -2,6 +2,35 @@
 
 A Windows MCP server for one operator. It listens on **`http://127.0.0.1:9999/mcp`** by default using Streamable HTTP and checks an `Authorization: Bearer <token>` header on every request. The live configuration starts with an empty workspace list. No files or commands are available until you approve a project locally.
 
+Use it to let an MCP client inspect and edit text files in a specific Windows project, run its .NET build or tests when enabled, and retrieve the output. The included WPF manager controls the server, workspace permissions, and credentials.
+
+## Quick start
+
+Install Git, PowerShell 7.2 or later, and the .NET 10 SDK on Windows x64. Open PowerShell 7 (`pwsh`) and run the following commands from the directory where you want to clone the project.
+
+```powershell
+git clone https://github.com/fodangithub/desktop-commandor-local.git
+Set-Location desktop-commandor-local
+.\scripts\Build.ps1
+.\artifacts\manager\DesktopCommander.Manager.exe
+```
+
+1. Click **Start server**, then **Test connection** to verify that the server responds and advertises its MCP tools.
+2. Copy the endpoint and token from the manager into your [MCP client](#connect-a-client). Call `list_workspaces` to verify that the client can connect. A fresh profile returns an empty list.
+3. Use **Add workspace** to approve a project, or [try the separate calculator demo](#try-a-separate-demo) to practice file and test operations on a disposable copy.
+
+The build restores locked NuGet dependencies and publishes the server to `artifacts\publish` and the manager to `artifacts\manager`. If `dotnet` cannot find the SDK, check `dotnet --list-sdks` for a 10.x installation. If publish reports a file in use, stop the server and close the manager before rebuilding. For terminal-only use, see [Run locally](#run-locally).
+
+## Repository layout
+
+| Path | What lives there |
+| --- | --- |
+| [`src/`](src/) | ASP.NET Core MCP server. `Program.cs` wires up the endpoint, `EndpointPolicy.cs` checks requests, and `WorkspacePaths.cs` and `WorkspaceFiles.cs` handle workspace file access. `JobManager.cs` manages build, test, and diagnostic jobs. |
+| [`manager/`](manager/) | WPF desktop manager. `MainWindow.xaml` defines the main interface and `ServerControl.cs` handles server and profile operations. |
+| [`scripts/`](scripts/) | PowerShell entry points for publishing, launching the local server and demo, checking a connection, copying credentials, and managing the Windows Service. |
+| [`demo/`](demo/) | Calculator project and tests used by the demo. |
+| [`tests/`](tests/) | MCP integration checks and interactive WPF manager checks. See [Verify a release](#verify-a-release). |
+
 ## Desktop manager
 
 Open **`artifacts\manager\DesktopCommander.Manager.exe`**. The WPF manager runs on .NET 10 for Windows. For a fresh checkout, run `.\scripts\Build.ps1` once to publish both executables. Keep the manager and server in their generated folders inside this project.
